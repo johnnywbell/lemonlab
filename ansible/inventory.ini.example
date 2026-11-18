@@ -1,3 +1,6 @@
+[proxmox]
+pve-nas     ansible_host=192.168.x.10
+
 [monitoring]
 pihole      ansible_host=192.168.x.101
 uptimekuma  ansible_host=192.168.x.102
