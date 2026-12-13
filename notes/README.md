@@ -44,9 +44,11 @@ Each note covers a working session: what was built, what was learned, what went 
 
 - **[19-docs-single-source-and-secrets-hygiene.md](19-docs-single-source-and-secrets-hygiene.md)** — Consolidating docs scattered across six places into one source with an Obsidian view, a self-hosted git server for the private half, and a real private key caught before publication — plus the pre-commit guard that now enforces this page's sanitisation rules.
 
+- **[20-alerting-that-tells-you-first.md](20-alerting-that-tells-you-first.md)** — Alertmanager with rules written against a baseline, a backup-age metric built with a textfile collector, unit-tested rules (and a test that was wrong, not the rule), disk alerts that name the drive and can't silently vanish, and an alert for a disk that disappears.
+
 ## Reading order
 
-Chronological (01 → 19) is the intended order — later notes reference concepts and decisions from earlier ones. But each note is standalone enough to read out of order if a specific topic is of interest.
+Chronological (01 → 20) is the intended order — later notes reference concepts and decisions from earlier ones. But each note is standalone enough to read out of order if a specific topic is of interest.
 
 ## Sanitisation
 
