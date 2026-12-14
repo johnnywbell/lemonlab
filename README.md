@@ -13,18 +13,21 @@ Started 29 August 2026 on a repurposed Lenovo ThinkCentre M710e (Intel i5-7400, 
 - **Uptime monitoring:** Uptime Kuma
 - **Unified dashboard:** Homepage
 - **Observability:** Prometheus + Grafana with node_exporter, pve-exporter (both nodes, read-only tokens) and SMART disk health; dashboards provisioned as code
+- **Alerting:** Alertmanager to Discord, with unit-tested rules for disk health, space, availability and missed backups
 - **Media services:** Prowlarr, Lidarr, qBittorrent (AirVPN WireGuard + kill switch), Navidrome, FlareSolverr
 - **Remote access:** Tailscale mesh VPN with a subnet route to the LAN
 - **Backups:** Nightly vzdump on both nodes, ZSTD-compressed, layered retention; the new node's backups are pulled off-box with a key that can only read the dump directory; restores tested
+
 ## Practices in place
  
 - SSH key-only authentication across every host; password SSH globally disabled
 - TOTP MFA on every service that supports it (Proxmox web UI, Pi-hole, Uptime Kuma)
 - Network-wide DNS filtering for ads, trackers, telemetry, and known malware/phishing domains
 - Least-privilege API access: password-less, privilege-separated read-only tokens (PVEAuditor) for every dashboard and exporter, verified with refused writes
-- Credentials managed in a password manager with a consistent naming conventions to making it easily searchable
+- Credentials managed in a password manager with a consistent naming convention that makes entries easy to search
 - Per-session technical documentation covering non-obvious decisions and the rationale behind them
 - Pre-commit secret scanning on this repository, enforcing the sanitisation rules in `notes/README.md`
+
 ## Scope statement
  
 Real and running as of latest update:
@@ -34,14 +37,17 @@ Real and running as of latest update:
 - Full monitoring stack rendering live metrics
 - Nightly automated backups with a tested restore procedure
 - Off-network access via Tailscale, proven end-to-end from mobile data
+- Alerting to Discord, tested end to end (fired and resolved)
+
 Planned but not yet built:
  
 - Media stack onto the NAS with local bind mounts; Jellyfin, Sonarr and Radarr after it
 - Retiring the ThinkCentre from services (backup design first) to host a Security Onion lab
-- Alerting (Alertmanager) and central logs
+- Central logs, and an alert path that doesn't depend on the NAS staying up
 - VLAN segmentation via pfSense/OPNsense (blocked pending structural Ethernet install)
 - Security Onion detection lab (blocked pending network buildout)
 - Frigate NVR (blocked pending cameras and VLAN)
+
 Not a production environment. No HA, no on-call rotation, no formal change control, no dedicated secrets management, no audit log retention. The lab exists to develop and demonstrate transferable patterns, not to run business-critical services.
  
 ## Repository structure
