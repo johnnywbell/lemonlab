@@ -13,7 +13,8 @@ Started 29 August 2026 on a repurposed Lenovo ThinkCentre M710e (Intel i5-7400, 
 - **Uptime monitoring:** Uptime Kuma
 - **Unified dashboard:** Homepage
 - **Observability:** Prometheus + Grafana with node_exporter, pve-exporter (both nodes, read-only tokens) and SMART disk health; dashboards provisioned as code
-- **Alerting:** Alertmanager to Discord, with unit-tested rules for disk health, space, availability and missed backups
+- **Alerting:** Alertmanager to Discord, with unit-tested rules for disk health, space, availability, missed backups and runaway CPU
+- **Central logs:** Loki + Grafana Alloy, fed by every host's systemd journal; 30-day retention; alerts on login failures, OOM kills and disk errors
 - **Media services:** Prowlarr, Lidarr, qBittorrent (AirVPN WireGuard + kill switch), Navidrome, FlareSolverr
 - **Remote access:** Tailscale mesh VPN with a subnet route to the LAN
 - **Backups:** Nightly vzdump on both nodes, ZSTD-compressed, layered retention; the new node's backups are pulled off-box with a key that can only read the dump directory; restores tested
@@ -38,12 +39,14 @@ Real and running as of latest update:
 - Nightly automated backups with a tested restore procedure
 - Off-network access via Tailscale, proven end-to-end from mobile data
 - Alerting to Discord, tested end to end (fired and resolved)
+- Central logs, searchable in Grafana, with log alerts each tested once for real
 
 Planned but not yet built:
  
 - Media stack onto the NAS with local bind mounts; Jellyfin, Sonarr and Radarr after it
 - Retiring the ThinkCentre from services (backup design first) to host a Security Onion lab
-- Central logs, and an alert path that doesn't depend on the NAS staying up
+- An alert path that doesn't depend on the NAS staying up
+- LAN firewall: per-container allowlists, log-only first, then enforced
 - VLAN segmentation via pfSense/OPNsense (blocked pending structural Ethernet install)
 - Security Onion detection lab (blocked pending network buildout)
 - Frigate NVR (blocked pending cameras and VLAN)

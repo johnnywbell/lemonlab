@@ -145,7 +145,7 @@ Discovered by accident. New Navidrome LXC's `/etc/resolv.conf` contained:
 
 ```
 # --- BEGIN PVE ---
-search tail73fd3e.ts.net
+search tailXXXXXX.ts.net
 nameserver 100.x.x.x
 nameserver fd7a:115c:a1e0::53
 # --- END PVE ---
@@ -195,7 +195,7 @@ tailscale set --accept-dns=false
 
 ### The wider audit finding
 
-Two other LXCs (lidarr, flaresolverr) had the `search tail73fd3e.ts.net` line but no Tailscale nameservers. Harmless — search domains just tell the resolver "append this if the query is unqualified" — but confirmed the Proxmox-host-DNS-leak pattern was in fact estate-wide. Every LXC created after Tailscale was installed on the host got at least the search domain inherited.
+Two other LXCs (lidarr, flaresolverr) had the `search tailXXXXXX.ts.net` line but no Tailscale nameservers. Harmless — search domains just tell the resolver "append this if the query is unqualified" — but confirmed the Proxmox-host-DNS-leak pattern was in fact estate-wide. Every LXC created after Tailscale was installed on the host got at least the search domain inherited.
 
 **Would have caught this earlier if `/etc/resolv.conf` was part of a standard post-provisioning check.** Adding "verify DNS config" to a post-create checklist would prevent this class of issue. Or better: fix the Proxmox host's `/etc/resolv.conf` to use real DNS servers, so future LXCs inherit correct config from the start.
 
